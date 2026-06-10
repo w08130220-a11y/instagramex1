@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --color-igblue: #0095f6;
+  --color-igblue-hover: #1877f2;
+  --color-igred: #ff3040;
+  --color-igborder: #dbdbdb;
+  --color-igbg: #fafafa;
+  --color-iggray: #737373;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: #fff;
+  color: #000;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    "PingFang TC", "Microsoft JhengHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ig-logo {
+  font-family: "Grand Hotel", "Brush Script MT", "Segoe Script", cursive;
+}
+
+/* 限時動態漸層外框 */
+.story-ring {
+  background: linear-gradient(
+    45deg,
+    #f09433 0%,
+    #e6683c 25%,
+    #dc2743 50%,
+    #cc2366 75%,
+    #bc1888 100%
+  );
+}
+
+/* 隱藏水平捲軸（限時動態列） */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 雙擊愛心動畫 */
+@keyframes heart-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  15% {
+    opacity: 0.9;
+    transform: scale(1.2);
+  }
+  30% {
+    transform: scale(0.95);
+  }
+  45%,
+  80% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9) translateY(-8px);
+  }
+}
+.animate-heart-burst {
+  animation: heart-burst 1s ease forwards;
+}
+
+/* 按讚按鈕跳動 */
+@keyframes like-pop {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.25);
+  }
+  50% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.animate-like-pop {
+  animation: like-pop 0.45s ease;
+}
+
+/* 限時動態進度條 */
+@keyframes story-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+.animate-story-progress {
+  animation: story-progress 5s linear forwards;
+}
